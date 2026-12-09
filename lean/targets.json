@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210438-FADC-de-bievre-2022-noncommuting-not-coinc-all-dimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 4$, show that there are two orthonormal bases $A=(a_i)_{i=1}^d$ and $B=(b_j)_{j=1}^d$ of $\\mathbb C^d$ satisfying both conditions below. For $S,T\\subseteq\\{1,\\ldots,d\\}$, put $V_A(S)=\\operatorname{span}_{\\mathbb C}\\{a_i:i\\in S\\}$ and $V_B(T)=\\operatorname{span}_{\\mathbb C}\\{b_j:j\\in T\\}$. Let $P_A(S)$ and $P_B(T)$ be the orthogonal projections onto these subspaces.\n\n1. For every pair $S,T$ with $1\\le |S|<d$ and $1\\le |T|<d$,\n   $$\n   P_A(S)P_B(T)\\ne P_B(T)P_A(S).\n   $$\n2. The bases fail to be completely incompatible. That is, there exist $S,T$ with $|S|+|T|\\le d$ such that\n   $$\n   V_A(S)\\cap V_B(T)\\ne\\{0\\}.\n   $$",
+          "title": "De Bièvre’s conjecture on strong noncommutativity without complete incompatibility in every dimension at least four",
+          "value": "The conjecture separates noncommutativity of all pairs of nontrivial coordinate projections from complete incompatibility in every dimension where Proposition 7 allows a separation."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $d\\ge 4$，$\\mathbb C^d$ 中都存在两组正交归一基 $A=(a_i)_{i=1}^d$ 和 $B=(b_j)_{j=1}^d$，同时满足下列两个条件。对 $S,T\\subseteq\\{1,\\ldots,d\\}$，记 $V_A(S)=\\operatorname{span}_{\\mathbb C}\\{a_i:i\\in S\\}$、$V_B(T)=\\operatorname{span}_{\\mathbb C}\\{b_j:j\\in T\\}$。令 $P_A(S)$ 和 $P_B(T)$ 分别为到这两个子空间的正交投影。\n\n1. 对每一对满足 $1\\le |S|<d$ 且 $1\\le |T|<d$ 的 $S,T$，\n   $$\n   P_A(S)P_B(T)\\ne P_B(T)P_A(S).\n   $$\n2. 这两组基不满足完全不相容性。也就是说，存在 $S,T$，使得 $|S|+|T|\\le d$ 且\n   $$\n   V_A(S)\\cap V_B(T)\\ne\\{0\\}.\n   $$",
+          "title": "De Bièvre 猜想：维数至少为四时，强非对易不蕴含完全不相容",
+          "value": "证实猜想即可在命题 7 允许两种性质分离的每个维数中，区分所有非平凡坐标投影都不对易与完全不相容。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan De Bièvre"
+        ],
+        "locator": "§5.3, p. 16, the conjecture in the discussion following Proposition 7, on the failure of (ii) ⇒ (i) in every dimension d ≥ 4.",
+        "path": "README.md",
+        "prior_credit": "De Bièvre gives the dimension-four example and reports a numerical check for the dimension-six Tao matrix in the proof of Proposition 7 on pp. 18–19 of arXiv v1. The cited fixed TrureTuring theorem establishes the statement for every dimension at least four.",
+        "revision": "93ea3969fb7fe2d07a9772effc814d0ed285d8dc",
+        "sha256": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0"
+      },
+      "state": "preparing",
+      "target_digest": "320a0374039f69f243a9574283cc509160ebd1eafa9ce597ca500f04bfba47fc"
+    }
+  }
 }
