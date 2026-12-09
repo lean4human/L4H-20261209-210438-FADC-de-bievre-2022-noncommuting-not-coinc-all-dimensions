@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 4$, show that there are two orthonormal bases $A=(a_i)_{i=1}^d$ and $B=(b_j)_{j=1}^d$ of $\\mathbb C^d$ satisfying both conditions below.",
+      "id": "dimension-and-bases",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ d : ℕ, 4 ≤ d → ∃ a b : (OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S,T\\subseteq\\{1,\\ldots,d\\}$, put $V_A(S)=\\operatorname{span}_{\\mathbb C}\\{a_i:i\\in S\\}$ and $V_B(T)=\\operatorname{span}_{\\mathbb C}\\{b_j:j\\in T\\}$. Let $P_A(S)$ and $P_B(T)$ be the orthogonal projections onto these subspaces.",
+      "id": "coordinate-subspaces-and-projectors",
+      "lean_fragment": "noncomputable def deBievreCoordinateProjector {d : ℕ} (b : (OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)))) (S : Finset (Fin d)) : Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => ∑ k ∈ S, b k i * star (b k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair $S,T$ with $1\\le |S|<d$ and $1\\le |T|<d$,\n   $$\n   P_A(S)P_B(T)\\ne P_B(T)P_A(S).",
+      "id": "strong-noncommutativity",
+      "lean_fragment": "∀ S T : Finset (Fin d), S.Nonempty → S ≠ Finset.univ →\n    T.Nonempty → T ≠ Finset.univ →\n    deBievreCoordinateProjector a S * deBievreCoordinateProjector b T ≠ deBievreCoordinateProjector b T * deBievreCoordinateProjector a S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the definition of complete incompatibility, the index sets range over all subsets with $|S|+|T|\\le d$, including empty sets.",
+      "id": "complete-incompatibility-domain",
+      "lean_fragment": "∀ S T : Finset (Fin d), S.card + T.card ≤ d →\n    Submodule.span ℂ (a '' (↑S : Set (Fin d))) ⊓\n      Submodule.span ℂ (b '' (↑T : Set (Fin d))) = ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bases fail to be completely incompatible. That is, there exist $S,T$ with $|S|+|T|\\le d$ such that\n   $$\n   V_A(S)\\cap V_B(T)\\ne\\{0\\}.",
+      "id": "simultaneous-failure-of-complete-incompatibility",
+      "lean_fragment": "deBievreStrongNoncommutativity a b ∧ ¬ deBievreCompletelyIncompatible a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93ea3969fb7fe2d07a9772effc814d0ed285d8dc",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the conjectured existence of a pair of complex orthonormal bases in each dimension at least four. For that pair all nontrivial coordinate projection pairs fail to commute, and two coordinate spans of combined index-set size at most the dimension share a nonzero vector.",
+      "credit": "Stephan De Bièvre states the conjecture in §5.3, p. 16 of arXiv:2207.07451v1 (2022). His proof of Proposition 7 gives the dimension-four example and reports a numerical check for the dimension-six Tao matrix. The pinned TrureTuring result proves the universally quantified claim.",
+      "motivation": "Complete incompatibility implies noncommutativity of every pair of nontrivial coordinate projections. De Bièvre asks for a separation in each dimension at least four, the range above the equivalence for dimensions two and three.",
+      "statement": "For every integer $d\\ge 4$, show that there are two orthonormal bases $A=(a_i)_{i=1}^d$ and $B=(b_j)_{j=1}^d$ of $\\mathbb C^d$ satisfying both conditions below. For $S,T\\subseteq\\{1,\\ldots,d\\}$, put $V_A(S)=\\operatorname{span}_{\\mathbb C}\\{a_i:i\\in S\\}$ and $V_B(T)=\\operatorname{span}_{\\mathbb C}\\{b_j:j\\in T\\}$. Let $P_A(S)$ and $P_B(T)$ be the orthogonal projections onto these subspaces.\n\n1. For every pair $S,T$ with $1\\le |S|<d$ and $1\\le |T|<d$,\n   $$\n   P_A(S)P_B(T)\\ne P_B(T)P_A(S).\n   $$\n2. The bases fail to be completely incompatible. That is, there exist $S,T$ with $|S|+|T|\\le d$ such that\n   $$\n   V_A(S)\\cap V_B(T)\\ne\\{0\\}.\n   $$",
+      "title": "De Bièvre’s conjecture on strong noncommutativity without complete incompatibility in every dimension at least four"
+    },
+    "zh": {
+      "contribution": "冻结目标固定了任意维数至少为四时的存在命题。同一对复正交归一基的每一对非平凡坐标投影均不对易，并且存在总指标数至多为维数的两个坐标张成空间，它们共享一个非零向量。",
+      "credit": "Stephan De Bièvre 在 2022 年 arXiv:2207.07451v1 第 5.3 节第 16 页提出猜想。命题 7 的证明给出四维例子，并报告六维 Tao 矩阵的数值检查。固定的 TrureTuring 声明证明了全维数命题。",
+      "motivation": "完全不相容蕴含每一对非平凡坐标投影均不对易。原文在二维和三维证明了两者等价，随后询问在每个至少为四的维数中能否将两者分开。",
+      "statement": "证明对每个整数 $d\\ge 4$，$\\mathbb C^d$ 中都存在两组正交归一基 $A=(a_i)_{i=1}^d$ 和 $B=(b_j)_{j=1}^d$，同时满足下列两个条件。对 $S,T\\subseteq\\{1,\\ldots,d\\}$，记 $V_A(S)=\\operatorname{span}_{\\mathbb C}\\{a_i:i\\in S\\}$、$V_B(T)=\\operatorname{span}_{\\mathbb C}\\{b_j:j\\in T\\}$。令 $P_A(S)$ 和 $P_B(T)$ 分别为到这两个子空间的正交投影。\n\n1. 对每一对满足 $1\\le |S|<d$ 且 $1\\le |T|<d$ 的 $S,T$，\n   $$\n   P_A(S)P_B(T)\\ne P_B(T)P_A(S).\n   $$\n2. 这两组基不满足完全不相容性。也就是说，存在 $S,T$，使得 $|S|+|T|\\le d$ 且\n   $$\n   V_A(S)\\cap V_B(T)\\ne\\{0\\}.\n   $$",
+      "title": "De Bièvre 猜想：维数至少为四时，强非对易不蕴含完全不相容"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210438-FADC-de-bievre-2022-noncommuting-not-coinc-all-dimensions",
+  "review_scope": {
+    "boundary_cases": "The witness dimensions include four. The noncommutativity test excludes empty and full index sets since their projections are zero and the identity. The incompatibility definition includes empty sets and total size exactly d.",
+    "correspondence": {
+      "conclusion": "In every such dimension there is one pair of bases that satisfies condition (ii) and has a nonzero intersection of two coordinate spans whose index sets have combined cardinality at most the dimension.",
+      "correspondence": "Fin d relabels the paper’s indices. Matrix products represent operator composition and submodule infimum represents intersection. Negating the universal span condition gives the manuscript’s existential witness in classical logic.",
+      "definitions": "Section 2 defines the sums of rank-one orthogonal projections. Definition 4 in §5.1 defines complete incompatibility by trivial intersection of their ranges for each index-set pair of total size at most the dimension.",
+      "hypotheses": "Each dimension is an integer at least four. Two orthonormal bases are taken in the same complex Hilbert space. Each of the two sets in condition (ii) is separately nonempty and proper.",
+      "reviewer": "site-review-EFKOWx2EP3jAMXhU3g713bPi-n1JsyhjE52saBu8BJ0",
+      "scope": "The target records the full conjecture from the 2022 preprint and preserves the direction of the separation. The proof of Proposition 7 treats dimensions four and six, and the cited TrureTuring declaration covers the full range.",
+      "source_statement": "The conjecture immediately after Proposition 7 in arXiv:2207.07451v1, §5.3, p. 16 asks for a counterexample to (ii) implying (i) in every dimension at least four."
+    },
+    "dependencies": "The target imports Mathlib.Analysis.InnerProductSpace.PiL2 for the complex Euclidean space and orthonormal bases. The pinned TrureTuring theorem is cited for the solution and the source definitions are fixed to arXiv v1.",
+    "domains": "Any complex Hilbert space of dimension d can be identified by an orthonormal coordinate map with EuclideanSpace ℂ (Fin d). Basis vectors, projection matrices and complex submodule spans all use the same space.",
+    "nonvacuity": "For d at least four there are nonempty proper singleton sets, so condition (ii) tests actual projection pairs. Empty sets cannot witness failure of (i) because their coordinate span is zero.",
+    "preparer": "site-publication-93ea3969fb7fe2d07a9772effc814d0ed285d8dc",
+    "reviewer": "site-review-EFKOWx2EP3jAMXhU3g713bPi-n1JsyhjE52saBu8BJ0",
+    "source_sha256": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0",
+    "target_digest": "320a0374039f69f243a9574283cc509160ebd1eafa9ce597ca500f04bfba47fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan De Bièvre"
+    ],
+    "locator": "§5.3, p. 16, the conjecture in the discussion following Proposition 7, on the failure of (ii) ⇒ (i) in every dimension d ≥ 4.",
+    "path": "README.md",
+    "prior_credit": "De Bièvre gives the dimension-four example and reports a numerical check for the dimension-six Tao matrix in the proof of Proposition 7 on pp. 18–19 of arXiv v1. The cited fixed TrureTuring theorem establishes the statement for every dimension at least four.",
+    "revision": "93ea3969fb7fe2d07a9772effc814d0ed285d8dc",
+    "sha256": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0"
+  },
+  "source_digest": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0",
+  "sources": {
+    "README.md": {
+      "sha256": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped BigOperators ComplexConjugate\nopen Matrix\n\n/-- Matrix of the orthogonal projection onto the span of the selected basis vectors. -/\nnoncomputable def deBievreCoordinateProjector {d : ℕ} (b : (OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)))) (S : Finset (Fin d)) : Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => ∑ k ∈ S, b k i * star (b k j)\n\ndef deBievreStrongNoncommutativity {d : ℕ} (a b : (OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)))) : Prop :=\n  ∀ S T : Finset (Fin d), S.Nonempty → S ≠ Finset.univ →\n    T.Nonempty → T ≠ Finset.univ →\n    deBievreCoordinateProjector a S * deBievreCoordinateProjector b T ≠ deBievreCoordinateProjector b T * deBievreCoordinateProjector a S\n\ndef deBievreCompletelyIncompatible {d : ℕ} (a b : (OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)))) : Prop :=\n  ∀ S T : Finset (Fin d), S.card + T.card ≤ d →\n    Submodule.span ℂ (a '' (↑S : Set (Fin d))) ⊓\n      Submodule.span ℂ (b '' (↑T : Set (Fin d))) = ⊥\n\ndef wishpool_target_prop : Prop := ∀ d : ℕ, 4 ≤ d → ∃ a b : (OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d))),\n  deBievreStrongNoncommutativity a b ∧ ¬ deBievreCompletelyIncompatible a b\n",
+    "state": "preparing",
+    "target_digest": "320a0374039f69f243a9574283cc509160ebd1eafa9ce597ca500f04bfba47fc"
+  },
+  "target_id": "proposition"
+}
