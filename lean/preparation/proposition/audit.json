@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension four is included. Proposition 7 separately gives equivalence of (i) and (ii) in dimensions two and three.",
+      "clause": "dimension-and-bases",
+      "conclusion": "The type of each witness identifies the same dimension and ambient complex space. The subsequent conjunction constrains both witnesses together.",
+      "definitions": "OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)) is a basis of the standard complex Hermitian space indexed by d elements.",
+      "dependencies": "Section 2 sets up finite-dimensional orthonormal bases. Choosing orthonormal coordinates preserves spans, projections and their commutators.",
+      "hypotheses": "The lower bound is inclusive. Using natural dimensions preserves exactly the integers at least four that the manuscript ranges over.",
+      "nonvacuity": "The dimension premise is realized at four and at every larger natural number. The complex Euclidean space has its standard orthonormal basis in every such dimension.",
+      "quantifiers": "An outer universal quantifier ranges over natural dimensions d. After the assumption 4 ≤ d, two bases are chosen existentially in that dimension.",
+      "scope_and_credit": "The universal dimension range comes from De Bièvre’s conjecture on p. 16. The premise tests each dimension separately, and the cited team theorem uses the same quantifier order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is the zero matrix and the span is zero. The full orthonormal basis gives the identity projector and the full space.",
+      "clause": "coordinate-subspaces-and-projectors",
+      "conclusion": "The range of the sum is the complex span of the selected vectors. The same matrix formula applies to the first basis and to the second basis.",
+      "definitions": "The (i,j) entry sums the i-coordinate of the k-th basis vector times the conjugate of its j-coordinate over the selected k. This is the matrix of the sum of the associated rank-one orthogonal projectors.",
+      "dependencies": "The orthogonal projector formula is the display in §2, p. 5. The coordinate expression in Lean uses star for complex conjugation and the finite sum for the paper’s rank-one sum.",
+      "hypotheses": "Orthonormality ensures that the selected rank-one projectors have pairwise orthogonal ranges. Each is taken in the standard complex inner product.",
+      "nonvacuity": "For any singleton index set the selected unit vector belongs to the range and is fixed by its projection.",
+      "quantifiers": "For each indexed orthonormal basis and each finite index set the definition gives a matrix with a row and a column in Fin d.",
+      "scope_and_credit": "De Bièvre defines these coordinate projectors for general basis pairs in §2. The symbols P_A and P_B in the manuscript express his Π_A and Π_B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and full index sets are excluded. When d is at least four, singleton sets and sets of size d minus one both lie in the required range.",
+      "clause": "strong-noncommutativity",
+      "conclusion": "For each admissible pair the two compositions in opposite order differ as operators on the whole complex space.",
+      "definitions": "Nonempty and inequality to Finset.univ encode cardinality at least one and strictly less than d. The inequality of the two matrix products expresses a nonzero commutator.",
+      "dependencies": "The predicate uses the coordinate projector definition and matrix multiplication in one coordinate system. Every equality of these matrices corresponds to equality of the associated operators.",
+      "hypotheses": "The same orthonormal basis pair is used for both matrix products. Each set is nonempty and proper, with unrestricted combined cardinality in condition (ii).",
+      "nonvacuity": "In every allowed dimension there are singleton subsets, and condition (ii) applies to all such pairs along with the higher ranks.",
+      "quantifiers": "The predicate is universal over both finite index sets after choosing the two bases. Each set separately satisfies the two size restrictions.",
+      "scope_and_credit": "Proposition 7(ii), p. 16 is the universal noncommutativity condition used in the conjecture. It concerns the projections associated with all nontrivial coarse outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The combined size can equal d. If either set is empty the corresponding span is zero, which makes the intersection equation automatic.",
+      "clause": "complete-incompatibility-domain",
+      "conclusion": "The universal condition is that the two coordinate spans meet trivially for every pair of index sets in the stated range.",
+      "definitions": "Submodule.span of the basis image is the coordinate span. Infimum of the two submodules is intersection and the bottom submodule consists of the zero vector.",
+      "dependencies": "Definition 4 in §5.1, p. 14 uses projector ranges. The projector formula from §2 identifies those ranges with the submodule spans used in Lean.",
+      "hypotheses": "Only the combined cardinality premise appears inside this predicate. No extra restriction on either index set is part of Definition 4.",
+      "nonvacuity": "Pairs of nonempty sets can meet the upper bound. For example, at d equal to four two sets of two indices are permitted.",
+      "quantifiers": "Complete incompatibility quantifies over all pairs of finite index sets. Its implication applies whenever the sum of their sizes is at most the chosen dimension.",
+      "scope_and_credit": "Definition 4 is credited through De Bièvre’s paper and supplies condition (i) in Proposition 7. The paper attributes the earlier introduction of the notion to its reference [19].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero intersection forces both index sets to have nonzero spans. The combined bound rules out the automatic nontrivial intersections that follow when the sizes sum to more than d.",
+      "clause": "simultaneous-failure-of-complete-incompatibility",
+      "conclusion": "The theorem to prove has a positive conjunction of strong noncommutativity and the negation of complete incompatibility. This establishes failure of the implication (ii) ⇒ (i) in every allowed dimension.",
+      "definitions": "Failure of complete incompatibility means that the infimum of two coordinate spans is unequal to the zero submodule for an index-set pair under the bound.",
+      "dependencies": "Classical quantifier negation converts the failure of the universal bottom-intersection statement to the README’s witness with the bound and unequal-to-zero conclusion.",
+      "hypotheses": "The witness of failure must respect the combined cardinality bound from Definition 4. The separate projector predicate still applies to every pair of nonempty proper sets.",
+      "nonvacuity": "The four-dimensional construction in the proof of Proposition 7 supplies a concrete case of the same separation. The arbitrary-dimensional existence claim is the proof obligation.",
+      "quantifiers": "For every allowed dimension one existentially chosen basis pair must satisfy both predicates in the conjunction. The negation of the universal condition for that pair yields an existential index-set witness.",
+      "scope_and_credit": "The conjecture belongs to Stephan De Bièvre, arXiv v1, p. 16. The reported Tao matrix check is six-dimensional. The pinned TrureTuring result proves the full statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8479f67590f157368508913adec1fd6d5d9e31786ff27a8cbda7da09b84889c5",
+  "repository": "lean4human/L4H-20261209-210438-FADC-de-bievre-2022-noncommuting-not-coinc-all-dimensions",
+  "reviewer_operation": "site-review-EFKOWx2EP3jAMXhU3g713bPi-n1JsyhjE52saBu8BJ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the same basis pair in each dimension at least four and the full conditions in Proposition 7(ii) and Definition 4. Section 2 identifies each coordinate span with the range of its orthogonal projection. The universal quantifiers in (ii), both nontriviality bounds, the combined cardinality bound in (i), and the negated trivial-intersection test are all accounted for by paired README and Lean excerpts.",
+  "source_digest": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0",
+  "target_id": "proposition"
+}

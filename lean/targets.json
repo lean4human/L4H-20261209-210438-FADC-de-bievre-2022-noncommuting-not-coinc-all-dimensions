@@ -24,6 +24,30 @@
           "value": "证实猜想即可在命题 7 允许两种性质分离的每个维数中，区分所有非平凡坐标投影都不对易与完全不相容。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness dimensions include four. The noncommutativity test excludes empty and full index sets since their projections are zero and the identity. The incompatibility definition includes empty sets and total size exactly d.",
+        "correspondence": {
+          "conclusion": "In every such dimension there is one pair of bases that satisfies condition (ii) and has a nonzero intersection of two coordinate spans whose index sets have combined cardinality at most the dimension.",
+          "correspondence": "Fin d relabels the paper’s indices. Matrix products represent operator composition and submodule infimum represents intersection. Negating the universal span condition gives the manuscript’s existential witness in classical logic.",
+          "definitions": "Section 2 defines the sums of rank-one orthogonal projections. Definition 4 in §5.1 defines complete incompatibility by trivial intersection of their ranges for each index-set pair of total size at most the dimension.",
+          "hypotheses": "Each dimension is an integer at least four. Two orthonormal bases are taken in the same complex Hilbert space. Each of the two sets in condition (ii) is separately nonempty and proper.",
+          "reviewer": "site-review-EFKOWx2EP3jAMXhU3g713bPi-n1JsyhjE52saBu8BJ0",
+          "scope": "The target records the full conjecture from the 2022 preprint and preserves the direction of the separation. The proof of Proposition 7 treats dimensions four and six, and the cited TrureTuring declaration covers the full range.",
+          "source_statement": "The conjecture immediately after Proposition 7 in arXiv:2207.07451v1, §5.3, p. 16 asks for a counterexample to (ii) implying (i) in every dimension at least four."
+        },
+        "dependencies": "The target imports Mathlib.Analysis.InnerProductSpace.PiL2 for the complex Euclidean space and orthonormal bases. The pinned TrureTuring theorem is cited for the solution and the source definitions are fixed to arXiv v1.",
+        "domains": "Any complex Hilbert space of dimension d can be identified by an orthonormal coordinate map with EuclideanSpace ℂ (Fin d). Basis vectors, projection matrices and complex submodule spans all use the same space.",
+        "evidence": {
+          "audit_sha256": "b4a218b8c9b818686e3723ef6953ca46d1e364fa720a1ec895494a59c2892f46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8479f67590f157368508913adec1fd6d5d9e31786ff27a8cbda7da09b84889c5"
+        },
+        "nonvacuity": "For d at least four there are nonempty proper singleton sets, so condition (ii) tests actual projection pairs. Empty sets cannot witness failure of (i) because their coordinate span is zero.",
+        "preparer": "site-publication-93ea3969fb7fe2d07a9772effc814d0ed285d8dc",
+        "reviewer": "site-review-EFKOWx2EP3jAMXhU3g713bPi-n1JsyhjE52saBu8BJ0",
+        "source_sha256": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0",
+        "target_digest": "320a0374039f69f243a9574283cc509160ebd1eafa9ce597ca500f04bfba47fc"
+      },
       "source": {
         "authors": [
           "Stephan De Bièvre"
@@ -34,7 +58,7 @@
         "revision": "93ea3969fb7fe2d07a9772effc814d0ed285d8dc",
         "sha256": "87f9bf5ef0f576790aa2e7671432e139fb59a5084c57680e0687e5529e89cda0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "320a0374039f69f243a9574283cc509160ebd1eafa9ce597ca500f04bfba47fc"
     }
   }
